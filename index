@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biofilter Pilot Data Sheet</title>
+<meta name="claude:search" content="A fillable version of a biofilter pilot data sheet for water treatment sampling. Fill in water quality readings, absorbance at 515 nm, filter flows, manometer heads and media heights on a phone-friendly form or a full sheet view, then download the completed sheet as a landscape PDF, or export the day as rows for a master Excel datasheet. Works like a digital lab form or field log sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8eef0,#0d1b1f);--ink:light-dark(#102027,#e6eef0);--card:light-dark(#fff,#15292f);--line:light-dark(#c9d5d9,#2c444b);--field:light-dark(#f6f9fa,#0f2126);--band:#0e4f5c;--acc:#ffd84a;--grey:#d9d9d9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px}
+header>div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.05;font-weight:700}
+header p{margin:6px 0 0;font-size:14px;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#102027}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:16px}
+#msg{min-height:24px;font-size:14px;margin:0 0 8px}
+#msg:empty{display:none}
+.scroll{overflow-x:auto;border-radius:6px;box-shadow:0 2px 16px #0003}
+.wrap{container-type:inline-size;min-width:1040px;background:#fff}
+.sheet{--u:calc(100cqw/792);position:relative;aspect-ratio:792/612;color:#000;font-family:Arial,Helvetica,sans-serif}
+.c{position:absolute;border:1px solid #000;margin:-.5px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;font-size:calc(var(--fs,6.5)*var(--u));overflow:hidden;white-space:pre-line}
+.c.g{background:var(--grey)}
+.c.b{font-weight:700}
+.c.r{justify-content:flex-end;padding-right:calc(4*var(--u))}
+.c.lab{align-items:flex-start;justify-content:flex-start;padding:calc(2*var(--u)) calc(3*var(--u))}
+.c input,.c textarea{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;font:calc(8*var(--u)) Arial,sans-serif;color:#0b3d91;text-align:center;padding:0 2px}
+.c textarea{text-align:left;resize:none;padding:calc(4*var(--u)) calc(6*var(--u));line-height:1.3}
+.c input:focus,.c textarea:focus{outline:2px solid #1a73e8;outline-offset:-2px;background:#eaf2ff}
+.c .t{position:relative;z-index:1;pointer-events:none;font-size:calc(6*var(--u))}
+.c.lab input{padding-left:calc(var(--pl,24)*var(--u));text-align:left}
+.c.notes .t{position:absolute;left:0;top:0;border:1px solid #000;padding:calc(4*var(--u)) calc(6*var(--u));background:#fff;font-size:calc(7*var(--u))}
+.c.notes textarea{padding-left:calc(52*var(--u))}
+.c.d{background:linear-gradient(to top right,transparent calc(50% - .6px),#000 50%,transparent calc(50% + .6px))}
+.c.d input{inset:auto;width:60%;height:50%;font-size:calc(7*var(--u))}
+.c.d input:first-child{left:0;top:0}.c.d input:last-child{right:0;bottom:0}
+.c.d input::placeholder{color:#999}
+/* form view */
+.form{max-width:720px;margin:auto;display:grid;gap:22px}
+.form h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+.form .hint{margin:-6px 0 10px;font-size:14px;opacity:.75}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+summary{min-height:52px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 auto;flex:none}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+summary span{font-weight:400;font-size:14px;opacity:.7}
+summary span.full{opacity:1;color:light-dark(#0e6b3a,#7fe0a6)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 16px 16px}
+.grid .wide{grid-column:1/-1}
+.grid label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.grid label small{font-weight:400;opacity:.7}
+.grid input,.grid textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);width:100%}
+.grid textarea{min-height:110px;resize:vertical}
+.grid input:focus,.grid textarea:focus{outline:2px solid #1a73e8;outline-offset:0;border-color:#1a73e8}
+.bar{display:none}
+dialog{border:0;border-radius:10px;padding:22px;max-width:min(560px,92vw);color:#102027;background:#fff}
+dialog::backdrop{background:#0007}
+dialog button{border-color:#102027;color:#102027}
+dialog button.pri{border-color:var(--acc)}
+dialog nav{justify-content:flex-end;margin-top:16px}
+.tip{display:block;margin-top:10px;font-size:13px;opacity:.75}
+@media(max-width:760px){
+  header{padding:14px 16px}
+  header p{font-size:13px}
+  header #dl,header #xl{display:none}
+  header nav{width:100%}
+  header nav button{flex:1;padding:0 10px}
+  main{padding:14px 12px 96px}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--band);z-index:5;box-shadow:0 -2px 12px #0004}
+  .bar{gap:10px}.bar button{flex:1}
+  .bar #xl2{border-color:#fff;color:#fff}
+}
+@media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div>
+  <div><h1>Biofilter Pilot Data Sheet</h1><p>Fill in the sheet, then download it as a PDF or export rows for the Elgin master datasheet. Entries stay in this browser until you clear them.</p></div>
+  <nav><button id="view" type="button">Sheet view</button><button id="clear" type="button">Clear</button><button id="copy" type="button">Copy for Excel</button><button id="xl" type="button">Excel (.xlsx)</button><button id="dl" class="pri" type="button">Download PDF</button></nav>
+</div></header>
+<main>
+  <p id="msg" role="status"></p>
+  <div id="root"></div>
+</main>
+<div class="bar"><button id="xl2" type="button">Excel</button><button id="dl2" class="pri" type="button">Download PDF</button></div>
+<dialog id="copydlg"><strong>Copy these rows</strong><p style="margin:8px 0">Select all, copy, then paste into column A of the day's first row in the master datasheet.</p><textarea id="copytxt" readonly style="width:100%;height:160px;font:13px monospace"></textarea><nav><button id="copyclose" class="pri" type="button">Done</button></nav></dialog>
+<dialog id="dlg"><strong>Clear every entry on the sheet?</strong><p style="margin:8px 0 0">This can't be undone.</p><nav><button id="no" type="button">Cancel</button><button id="yes" class="pri" type="button">Clear</button></nav></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+// ---------- Layout spec (PDF points, 792 x 612 landscape letter) ----------
+const cells = [];
+const add = (x, y, w, h, p = {}) => cells.push({ x, y, w, h, ...p });
+const xs = (x0, ws) => { const o = [x0]; ws.forEach(w => o.push(o[o.length - 1] + w)); return o; };
+const span = (X, a, b) => [X[a], X[b + 1] - X[a]];
+
+const L = 24, R = 412, W = 356;
+add(L, 26, 744, 14, { t: 'Biofilter Pilot Data Sheet', b: 1, fs: 8, nb: 1 });
+add(L, 572, 744, 14, { t: 'Biofilter Pilot Data Sheet', b: 1, fs: 8, nb: 1 });
+
+// ----- Left: water quality -----
+const LX = xs(L, [68, 36, 36, 36, 36, 36, 36, 36, 36]);
+let y = 44;
+add(LX[0], y, 68, 20, { g: 1 });
+add(LX[1], y, LX[3] - LX[1], 20, { lab: 'Date:', id: 'date', pl: 22 });
+add(LX[3], y, 36, 20, { t: 'F3/F4\nHeadloss (m)', fs: 5 });
+add(LX[4], y, 36, 20, { d: ['hl_f3', 'hl_f4'] });
+add(LX[5], y, 36, 20, { t: 'Backwash?', fs: 6 });
+add(LX[6], y, 36, 20, { id: 'backwash' });
+add(LX[7], y, 36, 20, { t: 'F3/F4\nRunTime', fs: 5 });
+add(LX[8], y, 36, 20, { d: ['rt_f3', 'rt_f4'] });
+y = 64;
+['Water Type', 'pH', 'Temp\n(°C)', 'Turbidity\n(NTU)', 'Dissolved\nOxygen\n(mg/L)', 'Free\nChlorine\n(mg/L)', 'Total\nChlorine\n(mg/L)', 'UV254\n(UVT)', 'UV254\n(UVA)']
+  .forEach((t, i) => add(LX[i], y, LX[i + 1] - LX[i], 30, { t, fs: i ? 6 : 7 }));
+const WT = ['GAC 0 Effluent', 'GAC 0 Overflow', 'GAC 10 Effluent', 'GAC 10 Overflow', 'GAC 20 Effluent', 'GAC 20 Overflow', 'GAC 30 Effluent', 'GAC 30 Overflow', 'Pilot Influent', 'FS Filter 3 Effluent', 'FS Filter 4 Effluent', 'FS Settled Water (lab)', 'FS Filtered (lab)', 'Raw (pre-CO2)'];
+WT.forEach((t, r) => {
+  const ry = 94 + r * 16;
+  add(LX[0], ry, 68, 16, { t, fs: 5.5 });
+  for (let c = 0; c < 8; c++) add(LX[c + 1], ry, 36, 16, { id: `wq_${r}_${c}` });
+});
+
+// ----- Flow tables (left and right) -----
+const GAC = ['GAC 0', 'GAC 10', 'GAC 20', 'GAC 30'];
+const flow = (X, side, first) => {
+  const fy = 324;
+  if (first) add(X[0], fy, X[1] - X[0], 32, { g: 1 });
+  const o = first ? 1 : 0;
+  ['Overflow\n(L/min)', 'Effluent Flow\n(L/min)', 'Manometer H\n(in)', 'Media Height\n(in)'].forEach((t, i) => {
+    const [x, w] = span(X, o + i * 2, o + i * 2 + 1); add(x, fy, w, 18, { t, fs: 5.5 });
+  });
+  ['Before', 'After', 'Before', 'After', 'Before', 'After\nAdjust/BW', 'Sand', 'Anth+GAC'].forEach((t, i) => add(X[o + i], fy + 18, X[o + i + 1] - X[o + i], 14, { t, fs: 5 }));
+  GAC.forEach((t, r) => {
+    const ry = fy + 32 + r * 16;
+    if (first) add(X[0], ry, X[1] - X[0], 16, { t, b: 1, fs: 6.5, r: 1 });
+    for (let c = 0; c < 8; c++) add(X[o + c], ry, X[o + c + 1] - X[o + c], 16, { id: `fl_${side}_${r}_${c}` });
+  });
+};
+flow(LX, 'L', true);
+add(LX[0], 428, 68, 132, { g: 1 });
+add(LX[1], 428, W - 68, 132, { notes: 'notes_l' });
+
+// ----- Right: absorbance -----
+const aw = (W - 112) / 6;
+const RX = xs(R, [60, 52, aw, aw, aw, aw, aw, aw]);
+y = 44;
+add(RX[0], y, RX[2] - RX[0], 20, { lab: 'Start Date:', id: 'start_date', pl: 38 });
+add(RX[2], y, RX[5] - RX[2], 20, { lab: 'Start Time:', id: 'start_time', pl: 38 });
+add(RX[5], y, RX[8] - RX[5], 20, { lab: 'Influent\nFlowrate:', id: 'flow_in', pl: 34, fs: 5 });
+add(RX[0], 64, 60, 30, { t: 'Sample Type', fs: 7 });
+add(RX[1], 64, W - 60, 30, { t: 'Absorbance: 515 nm', fs: 7 });
+add(RX[0], 94, 60, 16, {});
+add(RX[1], 94, 52, 16, { t: 'Time 0', fs: 6 });
+['Time + 2 hr', 'Time + 48 hr', 'Time + 72 hr'].forEach((t, i) => { const [x, w] = span(RX, 2 + i * 2, 3 + i * 2); add(x, 94, w, 16, { t, fs: 6 }); });
+[['Stock', 'abs_stock'], ['Influent', 'abs_inf']].forEach(([t, k], s) => {
+  const sy = 110 + s * 32;
+  add(RX[0], sy, 60, 32, { t, fs: 7 });
+  for (let i = 0; i < 2; i++) {
+    const ry = sy + i * 16;
+    add(RX[1], ry, 52, 16, { id: `${k}_${i}_0` });
+    for (let c = 0; c < 3; c++) { const [x, w] = span(RX, 2 + c * 2, 3 + c * 2); add(x, ry, w, 16, { id: `${k}_${i}_${c + 1}` }); }
+  }
+});
+add(RX[1], 174, 52, 64, { g: 1 });
+GAC.forEach((t, r) => {
+  const ry = 174 + r * 16;
+  add(RX[0], ry, 60, 16, { t, fs: 7 });
+  for (let c = 0; c < 6; c++) add(RX[2 + c], ry, aw, 16, { id: `abs_gac${r}_${c}` });
+});
+add(R, 238, W, 8, { g: 1 });
+add(R, 246, W, 50, { notes: 'abs_notes' });
+add(R, 296, 112, 28, { lab: 'Date:', id: 'date2', pl: 22 });
+add(R + 112, 296, W - 112, 28, { g: 1 });
+flow(xs(R, Array(8).fill(W / 8)), 'R', false);
+add(R, 428, W, 132, { notes: 'notes_r' });
+
+const ids = [];
+cells.forEach(c => { if (c.id) ids.push(c.id); if (c.notes) ids.push(c.notes); if (c.d) ids.push(...c.d); });
+
+// ---------- Form-view spec (same field ids) ----------
+const P = ['pH', 'Temp (°C)', 'Turbidity (NTU)', 'Dissolved O₂ (mg/L)', 'Free chlorine (mg/L)', 'Total chlorine (mg/L)', 'UV254 (UVT)', 'UV254 (UVA)'];
+const FL = ['Overflow before (L/min)', 'Overflow after (L/min)', 'Effluent before (L/min)', 'Effluent after (L/min)', 'Manometer H before (in)', 'Manometer H after adjust/BW (in)', 'Media height sand (in)', 'Media height Anth+GAC (in)'];
+const T4 = ['Time 0', 'Time + 2 hr', 'Time + 48 hr', 'Time + 72 hr'];
+const T6 = ['+2 hr (1)', '+2 hr (2)', '+48 hr (1)', '+48 hr (2)', '+72 hr (1)', '+72 hr (2)'];
+const N = 'num', TX = 'text', AREA = 'area';
+const flowGroups = s => GAC.map((t, r) => ({ t, f: FL.map((l, c) => [`fl_${s}_${r}_${c}`, l, N]) }));
+const sections = [
+  { h: 'Run details', g: [{ t: 'Dates, flow and filters', open: 1, f: [['date', 'Date', TX], ['backwash', 'Backwash?', TX], ['start_date', 'Start date', TX], ['start_time', 'Start time', TX], ['flow_in', 'Influent flowrate', TX, 1], ['hl_f3', 'Headloss F3 (m)', N], ['hl_f4', 'Headloss F4 (m)', N], ['rt_f3', 'RunTime F3', TX], ['rt_f4', 'RunTime F4', TX]] }] },
+  { h: 'Water quality', g: WT.map((t, r) => ({ t, f: P.map((l, c) => [`wq_${r}_${c}`, l, N]) })) },
+  { h: 'Absorbance at 515 nm', g: [
+      ...[['Stock', 'abs_stock'], ['Influent', 'abs_inf']].flatMap(([t, k]) => [0, 1].map(i => ({ t: `${t}, row ${i + 1}`, f: T4.map((l, c) => [`${k}_${i}_${c}`, l, N]) }))),
+      ...GAC.map((t, r) => ({ t, f: T6.map((l, c) => [`abs_gac${r}_${c}`, l, N]) })),
+      { t: 'Absorbance notes', f: [['abs_notes', 'Notes', AREA, 1]] }] },
+  { h: 'Filter flows: left table', hint: 'Recorded on the sheet date above.', g: [...flowGroups('L'), { t: 'Notes (left)', f: [['notes_l', 'Notes', AREA, 1]] }] },
+  { h: 'Filter flows: right table', g: [{ t: 'Date for this table', f: [['date2', 'Date', TX, 1]] }, ...flowGroups('R'), { t: 'Notes (right)', f: [['notes_r', 'Notes', AREA, 1]] }] },
+];
+
+// ---------- State ----------
+const KEY = 'biofilter-sheet-v1', VKEY = 'biofilter-view';
+const esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
+const $ = i => document.getElementById(i);
+let vals = {};
+try { vals = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(vals)); } catch (e) {} };
+const read = () => Object.fromEntries(ids.map(i => [i, vals[i] || '']));
+
+// ---------- Renderers ----------
+const pct = (v, t) => `${(v / t) * 100}%`;
+const renderSheet = () => `<div class="scroll"><div class="wrap"><div class="sheet" id="sheet">${cells.map(c => {
+  const pos = `left:${pct(c.x, 792)};top:${pct(c.y, 612)};width:${pct(c.w, 792)};height:${pct(c.h, 612)};--fs:${c.fs || 6.5};--pl:${c.pl || 24}`;
+  const cls = ['c', c.g && 'g', c.b && 'b', c.r && 'r', c.lab && 'lab', c.notes && 'notes', c.d && 'd'].filter(Boolean).join(' ');
+  let inner = c.t ? esc(c.t) : '';
+  if (c.id && !c.lab) inner = `<input id="${c.id}" autocomplete="off">`;
+  if (c.lab) inner = `<span class="t">${esc(c.lab)}</span><input id="${c.id}" aria-label="${esc(c.lab.replace('\n', ' '))}" autocomplete="off">`;
+  if (c.notes) inner = `<span class="t">Notes:</span><textarea id="${c.notes}" aria-label="Notes"></textarea>`;
+  if (c.d) inner = `<input id="${c.d[0]}" placeholder="F3" aria-label="F3" autocomplete="off"><input id="${c.d[1]}" placeholder="F4" aria-label="F4" autocomplete="off">`;
+  return `<div class="${cls}" style="${pos}${c.nb ? ';border:0' : ''}">${inner}</div>`;
+}).join('')}</div></div></div><span class="tip">Tip: press Enter to jump to the next box. Split (diagonal) boxes take an F3 value top-left and an F4 value bottom-right.</span>`;
+
+const count = g => g.f.filter(([id]) => vals[id]).length;
+const sum = g => { const n = count(g); return `<span class="${n === g.f.length ? 'full' : ''}">${n ? `${n} of ${g.f.length}` : 'Empty'}</span>`; };
+let gi = 0;
+const renderForm = () => { gi = 0; return `<div class="form">${sections.map(s => `<section><h2>${esc(s.h)}</h2>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}${s.g.map(g => `<details data-g="${gi++}"${g.open ? ' open' : ''}><summary>${esc(g.t)}${sum(g)}</summary><div class="grid">${g.f.map(([id, l, k, wide]) =>
+  `<label class="${wide || k === AREA ? 'wide' : ''}">${esc(l)}${k === AREA ? `<textarea id="${id}"></textarea>` : `<input id="${id}" ${k === N ? 'inputmode="decimal"' : ''} autocomplete="off" enterkeyhint="next">`}</label>`).join('')}</div></details>`).join('')}</section>`).join('')}</div>`; };
+const groups = sections.flatMap(s => s.g);
+
+const root = $('root');
+const mq = matchMedia('(max-width: 760px)');
+let view;
+try { view = localStorage.getItem(VKEY); } catch (e) {}
+const render = () => {
+  const v = view || (mq.matches ? 'form' : 'sheet');
+  root.innerHTML = v === 'form' ? renderForm() : renderSheet();
+  ids.forEach(i => { const e = $(i); if (e) e.value = vals[i] || ''; });
+  $('view').textContent = v === 'form' ? 'Sheet view' : 'Form view';
+  root.dataset.v = v;
+};
+render();
+mq.addEventListener('change', () => { if (!view) render(); });
+// Keep typed values across a page update in the Claude viewer
+const hot = self.claude?.hot;
+if (hot) { hot.snapshot(() => vals); hot.ready(d => { if (d && typeof d === 'object' && Object.keys(d).length) { vals = { ...vals, ...d }; save(); render(); } }); }
+$('view').onclick = () => { view = root.dataset.v === 'form' ? 'sheet' : 'form'; try { localStorage.setItem(VKEY, view); } catch (e) {} render(); };
+
+root.addEventListener('input', e => {
+  const id = e.target.id; if (!id) return;
+  vals[id] = e.target.value; save();
+  const d = e.target.closest('details');
+  if (d) d.querySelector('summary span').outerHTML = sum(groups[+d.dataset.g]);
+});
+
+// Enter -> next field (both views)
+root.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  e.preventDefault();
+  const all = [...root.querySelectorAll('input,textarea')];
+  const n = all[all.indexOf(e.target) + (e.shiftKey ? -1 : 1)];
+  if (!n) return;
+  const d = n.closest('details'); if (d && !d.open) d.open = true;
+  n.focus();
+});
+
+// Clear
+const dlg = $('dlg'), msg = $('msg');
+const say = t => { msg.textContent = t; };
+$('clear').onclick = () => dlg.showModal();
+$('no').onclick = () => dlg.close();
+$('yes').onclick = () => { vals = {}; save(); render(); dlg.close(); say('Sheet cleared.'); };
+
+// ---------- PDF ----------
+function buildPdf() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'letter' });
+  const v = read();
+  doc.setLineWidth(0.6);
+  doc.rect(L - 2, 24, 748, 564);
+  const fit = (txt, w, size) => { doc.setFontSize(size); while (size > 4 && doc.getTextWidth(txt) > w) doc.setFontSize(size -= 0.5); };
+  const val = (txt, x, y, w, h, align = 'center') => {
+    if (!txt) return;
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(11, 61, 145);
+    fit(txt, w - 4, 8);
+    doc.text(txt, align === 'center' ? x + w / 2 : x + 2, y + h / 2, { align, baseline: 'middle' });
+    doc.setTextColor(0);
+  };
+  cells.forEach(c => {
+    if (c.g) { doc.setFillColor(217, 217, 217); doc.rect(c.x, c.y, c.w, c.h, 'F'); }
+    if (!c.nb) doc.rect(c.x, c.y, c.w, c.h);
+    doc.setFont('helvetica', c.b ? 'bold' : 'normal');
+    if (c.t) {
+      doc.setFontSize(c.fs || 6.5);
+      const lines = c.t.split('\n'), lh = (c.fs || 6.5) * 1.15;
+      const y0 = c.y + c.h / 2 - (lh * (lines.length - 1)) / 2;
+      lines.forEach((ln, i) => c.r
+        ? doc.text(ln, c.x + c.w - 4, y0 + i * lh, { align: 'right', baseline: 'middle' })
+        : doc.text(ln, c.x + c.w / 2, y0 + i * lh, { align: 'center', baseline: 'middle' }));
+    }
+    if (c.id && !c.lab) val(v[c.id], c.x, c.y, c.w, c.h);
+    if (c.lab) {
+      const fs = c.fs || 6; doc.setFontSize(fs);
+      c.lab.split('\n').forEach((ln, i) => doc.text(ln, c.x + 3, c.y + 3 + i * fs * 1.1, { baseline: 'top' }));
+      const pl = c.pl || 24;
+      val(v[c.id], c.x + pl, c.y, c.w - pl, c.h, 'left');
+    }
+    if (c.d) {
+      doc.line(c.x, c.y + c.h, c.x + c.w, c.y);
+      doc.setTextColor(11, 61, 145);
+      if (v[c.d[0]]) { fit(v[c.d[0]], c.w * 0.55, 6.5); doc.text(v[c.d[0]], c.x + 2, c.y + 2, { baseline: 'top' }); }
+      if (v[c.d[1]]) { fit(v[c.d[1]], c.w * 0.55, 6.5); doc.text(v[c.d[1]], c.x + c.w - 2, c.y + c.h - 2, { align: 'right', baseline: 'bottom' }); }
+      doc.setTextColor(0);
+    }
+    if (c.notes) {
+      doc.setFontSize(7); doc.rect(c.x, c.y, 46, 16); doc.text('Notes:', c.x + 6, c.y + 8, { baseline: 'middle' });
+      const txt = v[c.notes];
+      if (txt) {
+        doc.setTextColor(11, 61, 145);
+        let fs = 8, lines;
+        for (;;) { doc.setFontSize(fs); lines = doc.splitTextToSize(txt, c.w - 56); if (lines.length * fs * 1.2 <= c.h - 8 || fs <= 5) break; fs -= 0.5; }
+        doc.text(lines, c.x + 52, c.y + 5, { baseline: 'top', lineHeightFactor: 1.2 });
+        doc.setTextColor(0);
+      }
+    }
+  });
+  return doc;
+}
+
+let dlCap = null;
+if (window.claude?.use) window.claude.use('downloads').then(d => { dlCap = d; }).catch(() => {});
+
+const stamp = () => { const v = read(); return (v.date || v.start_date || new Date().toLocaleDateString('en-CA')).replace(/[\\/:*?"<>|]/g, '-'); };
+const saveFile = async (filename, blob) => {
+  if (dlCap) {
+    try { await dlCap.save({ filename, data: blob }); say(`Saved ${filename}.`); }
+    catch (e) { say(e?.code === 'declined' ? 'Download cancelled.' : e?.code === 'host_unavailable' ? 'This app can\'t save files here. Open the page in a browser to download.' : `Could not save the file (${e?.code || 'error'}).`); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say(`Downloaded ${filename}.`);
+};
+const download = () => {
+  if (!window.jspdf) { say('The PDF library has not loaded yet. Check your connection and try again.'); return; }
+  saveFile(`Biofilter Pilot Data Sheet ${stamp()}.pdf`, buildPdf().output('blob'));
+};
+$('dl').onclick = download;
+$('dl2').onclick = download;
+
+// ---------- Excel: Elgin Pilot Master Datasheet layout (columns A–X, 14 rows per sampling day) ----------
+const LOC = ['GAC 0 Eff', 'GAC 0 OF', 'GAC 10 Eff', 'GAC 10 OF', 'GAC 20 Eff', 'GAC 20 OF', 'GAC 30 Eff', 'GAC 30 OF', 'Pilot Influent', 'FS Filter 3 Eff', 'FS Filter 4 Eff', 'FS Settled Water (lab)', 'FS Filtered Water (lab)', 'Raw (pre-CO2)'];
+const MGAC = ['GAC 0 ', 'GAC 10 ', 'GAC 20 ', 'GAC 30'];
+const HEAD1 = ['Date', 'Sampling location', 'pH', 'Temperature (C)', 'Turbidity (NTU)', 'DO (mg/L)', ' Free Chlorine (mg/L)', 'Total\nChlorine (mg/L)', 'UV254 \n(UVT)', 'UV254 (UVA)', 'Notes', '', '', 'Sand (in)', 'Anthracite+GAC (in)', 'Overflow (L/min)', '', 'Effluent (L/min)', '', 'Manometer (in)', '', '', 'Week Before Manometer (in)', ''];
+const HEAD2 = ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Before ', 'After ', 'Before ', 'After ', 'Before BW', 'After BW', '', 'Before BW', 'After BW'];
+// Parse the sheet's free-text date into {y,m,d}
+const parseDate = s => {
+  s = (s || '').trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return { y: +m[1], m: +m[2], d: +m[3] };
+  if ((m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/))) return { y: m[3].length === 2 ? 2000 + +m[3] : +m[3], m: +m[1], d: +m[2] };
+  return null;
+};
+const num = s => { s = (s || '').trim(); return s !== '' && /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? +s : s; };
+// One sampling day as 14 rows x 24 columns (A..X); date stays as the raw string here
+const block = () => {
+  const v = read();
+  const notes = [v.notes_l].filter(Boolean).join(' ').replace(/\s*\n\s*/g, ' ').trim();
+  return LOC.map((loc, r) => {
+    const row = Array(24).fill('');
+    if (r === 0) { row[0] = v.date || ''; row[10] = notes; }
+    row[1] = loc;
+    for (let c = 0; c < 8; c++) row[2 + c] = num(v[`wq_${r}_${c}`]);
+    if (r < 4) {
+      const f = c => num(v[`fl_L_${r}_${c}`]);
+      row[12] = MGAC[r];
+      row[13] = f(6); row[14] = f(7);          // Sand, Anthracite+GAC
+      for (let c = 0; c < 6; c++) row[15 + c] = f(c); // Overflow, Effluent, Manometer before/after
+    }
+    return row;
+  });
+};
+const tsvDate = s => { const p = parseDate(s); return p ? `${p.m}/${p.d}/${String(p.y).slice(-2)}` : s; };
+const toTsv = () => block().map((row, r) => row.map((x, c) => String(r === 0 && c === 0 ? tsvDate(x) : x).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\r\n');
+
+const copyDlg = $('copydlg'), copyTxt = $('copytxt');
+$('copy').onclick = async () => {
+  const t = toTsv();
+  try { await navigator.clipboard.writeText(t); say('Copied 14 rows (columns A–X). In the master datasheet, click column A of the day\'s first row and paste.'); }
+  catch (e) { copyTxt.value = t; copyDlg.showModal(); copyTxt.focus(); copyTxt.select(); }
+};
+$('copyclose').onclick = () => copyDlg.close();
+
+const downloadXlsx = () => {
+  if (!window.XLSX) { say('The Excel library has not loaded yet. Check your connection and try again.'); return; }
+  const rows = block();
+  const p = parseDate(rows[0][0]);
+  const aoa = [HEAD1, HEAD2, ...rows];
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  if (p) ws.A3 = { t: 'n', v: (Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(1899, 11, 30)) / 864e5, z: 'm/d/yy' };
+  if (ws.K3) ws.K3.z = '@';
+  const mg = s => XLSX.utils.decode_range(s);
+  ws['!merges'] = ['B1:B2', 'C1:C2', 'D1:D2', 'E1:E2', 'F1:F2', 'G1:G2', 'H1:H2', 'I1:I2', 'J1:J2', 'N1:N2', 'O1:O2', 'P1:Q1', 'R1:S1', 'T1:U1', 'W1:X1', 'A3:A16', 'K3:K16'].map(mg);
+  ws['!cols'] = [13.5, 21.93, 9, 14.07, 14.07, 11.79, 13.79, 12.64, 11.07, 9.21, 18.36, 4, 9, 11.5, 11.5, 9, 9, 9, 9, 11.07, 9.21, 4, 11, 11].map(wch => ({ wch }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+  const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  saveFile(`Elgin Pilot Datasheet rows ${stamp()}.xlsx`, new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+};
+$('xl').onclick = downloadXlsx;
+$('xl2').onclick = downloadXlsx;
+}
+</script>
+</body>
+</html>
